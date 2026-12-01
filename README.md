@@ -2,6 +2,8 @@
 
 A private, agentic AI assistant that answers from a business's own documents, with real citations, tool-use, and security hardening a company can actually trust.
 
+**Live demo:** [custos.andrewbolaji.com](https://custos.andrewbolaji.com). **Run it locally:** see [Quick start](#quick-start).
+
 ## Why this exists
 
 Most "chat with your docs" projects are a weekend of glue code. The hard part, and the part buyers actually care about, is trust: *Is my data safe? Can it be tricked into leaking or misbehaving?* Custos answers that with working controls and adversarial tests that prove them.
@@ -47,7 +49,7 @@ Every arrow crossing a trust boundary is a place where a security control lives.
 # Prerequisites: Python 3.12, Docker
 
 # Clone and install
-git clone <repo-url> && cd custos
+git clone https://github.com/andrewbolaji/custos.git && cd custos
 pip install -e ".[dev]"
 
 # Run tests and LLM-free evals (no API key needed)
@@ -161,13 +163,17 @@ repository's actual code. Start at `demo/README.md`.
 
 | Phase | What ships | Status |
 |-------|-----------|--------|
-| 0 | Scaffold, demo corpus, dev environment, eval skeleton | Current |
-| 1 | RAG core: retrieval + answers with real citations + chat UI | Next |
-| 2 | Agentic layer: tool-use with guardrails | Planned |
-| 3 | Security pillar: injection defense, PII redaction, access control, red-team report | Planned |
-| 4 | Production: containerized, observability, CI/CD, deploy | Planned |
-| 5 | Deploy as a hosted live demo | Planned |
+| 0 | Scaffold, demo corpus, dev environment, eval skeleton | Done |
+| 1 | RAG core: retrieval + answers with real citations + chat UI | Done |
+| 2 | Agentic layer: tool-use with guardrails | Done |
+| 3 | Security pillar: injection defense, PII redaction, access control, red-team report | Done |
+| 4 | Production: containerized, observability, CI/CD, deploy | Done |
+| 5 | Deploy as a hosted live demo | Done: [custos.andrewbolaji.com](https://custos.andrewbolaji.com) |
 
 ## Honesty rule
 
 Custos never claims to do something it only simulates. If a tool call is stubbed, the UI and the response say "(simulated)". No fake bookings, no fake emails, no fake calendar checks.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
