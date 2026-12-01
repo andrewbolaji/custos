@@ -14,8 +14,11 @@ dependencies = [
     "pyyaml>=6.0,<7",
     "qdrant-client>=1.18,<1.19",
     "scipy>=1.13,<1.14",
-    "sentence-transformers>=3.3,<4",
-    "torch>=2.2,<2.3",
+    "sentence-transformers>=5.6,<5.7",
+    # torch below 2.10 has a high-severity advisory. 2.10 has no Intel Mac wheels,
+    # so only an Intel Mac dev machine stays on 2.2; Linux CI and every deploy get 2.10.
+    "torch>=2.10,<2.11; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "torch>=2.2,<2.3; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "transformers>=4.45,<4.50",
     "sse-starlette>=2.0,<3",
     "python-dotenv>=1.0,<2",
