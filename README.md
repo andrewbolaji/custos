@@ -21,18 +21,16 @@ Custos puts a control in code at each of those points, and each control has its 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    U([User]) --> API[FastAPI<br/>rate limits]
-    API --> R[Retriever]
-    R -->|query filtered by<br/>the user's access| V[(Qdrant or<br/>pgvector)]
-    V --> S[Injection scan<br/>known attacks removed]
+flowchart TB
+    U([User asks a question]) --> R[Retriever<br/>filters by the user's access]
+    V[(Qdrant or pgvector)] <--> R
+    R --> S[Injection scan<br/>removes known attacks]
     S --> A[Agent loop<br/>5 steps, 30 seconds]
     A <--> M[Claude]
-    A -->|read-only| T1[Search tools]
-    A -->|side effect| C{User<br/>confirms?}
-    C -->|yes| T2[Email or ticket<br/>simulated]
-    A --> P[Private details<br/>masked]
-    P --> O([Answer<br/>with sources])
+    A -->|answer| P[Masks private details]
+    P --> O([Answer with sources])
+    A -->|send email<br/>or file ticket| C{User confirms?}
+    C -->|yes| T[Action runs<br/>simulated in this demo]
 
     classDef guard fill:#c4245a,stroke:#8f1a41,color:#fff
     class R,S,C,P guard
