@@ -198,7 +198,7 @@ Measured with `scripts/benchmark_agent_runtimes.py` against a live `ANTHROPIC_AP
 The original 219-case statement above is retained as the dated measurement
 made when this ADR was written. A fresh pre-hardening run on 2026-08-13 found
 239 passing pytest cases; the streaming-boundary and tool-exception regression
-work added five more. Current machine-checked value: `CURRENT_PYTEST_COUNT=244`.
+work added five more. Current machine-checked value: `CURRENT_PYTEST_COUNT=245`.
 `scripts/check_doc_numbers.py` now refreshes the suite and rejects stale current
 summary claims in CI rather than treating this historical paragraph as current.
 
