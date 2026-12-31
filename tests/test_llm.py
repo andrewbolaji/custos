@@ -6,6 +6,8 @@ parsing logic using synthetic LLM responses.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from custos.interfaces import Chunk
 from custos.llm import ClaudeLLM
 
@@ -80,9 +82,13 @@ class TestCitationResolution:
             "Email: robert.obrien@example.org Phone: (555) 555-0199 ".ljust(193)
             + "900-56-0001 end"
         )
-        chunk = _make_chunk("hr_1", "hr-001", text)
+        chunk = replace(
+            _make_chunk("hr_1", "hr-001", text),
+            section_path=["Call from robert.obrien@example.org"],
+        )
         citations = ClaudeLLM.resolve_citations(["hr_1"], {"hr_1": chunk})
         snippet = citations[0].snippet
+        assert citations[0].section_path == ["Call from [EMAIL]"]
         assert "robert.obrien" not in snippet
         assert "555-0199" not in snippet
         assert "900-56" not in snippet
