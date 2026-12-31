@@ -33,6 +33,9 @@ build/
 .venv/
 venv/
 
+# Node (ui/ has its own ignore; this covers the repo root)
+node_modules/
+
 # IDE
 .idea/
 .vscode/
