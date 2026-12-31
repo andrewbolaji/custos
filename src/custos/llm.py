@@ -216,7 +216,7 @@ def resolve_citations(
             Citation(
                 doc_id=chunk.doc_id,
                 doc_name=chunk.doc_id,
-                section_path=chunk.section_path,
+                section_path=[_pii_redactor.redact(part) for part in chunk.section_path],
                 char_start=chunk.char_start,
                 char_end=chunk.char_end,
                 snippet=snippet,

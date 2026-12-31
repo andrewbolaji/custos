@@ -19,7 +19,9 @@ dependencies = [
     # so only an Intel Mac dev machine stays on 2.2; Linux CI and every deploy get 2.10.
     "torch>=2.10,<2.11; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "torch>=2.2,<2.3; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-    "transformers>=5.25,<6",
+    # transformers 5 needs torch 2.6 or newer, so the Intel Mac line stays on 4 too.
+    "transformers>=5.25,<6; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "transformers>=4.45,<4.50; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "sse-starlette>=2.0,<3",
     "python-dotenv>=1.0,<2",
     "uvicorn>=0.30,<1",
