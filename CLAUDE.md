@@ -12,7 +12,7 @@ Docker (only for the live demo). Every command below was run on a clean tree.
 
 ```bash
 make install          # python3.12 venv + pip install -e ".[dev]" + npm install (ui/). ~3 min; pulls CPU torch.
-make check            # ruff + mypy --strict + 244 pytest + vitest. All green. ~2 min first run.
+make check            # ruff + mypy --strict + 245 pytest + vitest. All green. ~2 min first run.
 make evals            # deterministic adversarial suite → pass/fail table. No API key, no Docker.
 ```
 

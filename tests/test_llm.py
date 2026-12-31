@@ -70,6 +70,24 @@ class TestCitationResolution:
         assert len(citations[0].snippet) < len(long_text)
         assert citations[0].snippet.endswith("...")
 
+    def test_snippet_masks_private_details(self) -> None:
+        """The excerpt shown under an answer is masked like the answer itself.
+
+        The SSN sits across the 200-character cut, so masking has to run
+        before the text is shortened.
+        """
+        text = (
+            "Email: robert.obrien@example.org Phone: (555) 555-0199 ".ljust(193)
+            + "900-56-0001 end"
+        )
+        chunk = _make_chunk("hr_1", "hr-001", text)
+        citations = ClaudeLLM.resolve_citations(["hr_1"], {"hr_1": chunk})
+        snippet = citations[0].snippet
+        assert "robert.obrien" not in snippet
+        assert "555-0199" not in snippet
+        assert "900-56" not in snippet
+        assert "[EMAIL]" in snippet
+
 
 class TestCitationExtraction:
     """Parse chunk_ids from model output."""

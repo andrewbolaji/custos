@@ -206,8 +206,10 @@ def resolve_citations(
             logger.warning("Dropping invalid citation ID: %s", cid)
             continue
 
-        snippet = chunk.text[:200].strip()
-        if len(chunk.text) > 200:
+        # Mask before shortening, so a cut cannot leave half a number behind.
+        safe_text = _pii_redactor.redact(chunk.text)
+        snippet = safe_text[:200].strip()
+        if len(safe_text) > 200:
             snippet += "..."
 
         citations.append(

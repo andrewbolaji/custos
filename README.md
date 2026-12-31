@@ -30,7 +30,7 @@ flowchart TB
     R --> S[Injection scan<br/>removes known attacks]
     S --> A[Agent loop<br/>5 steps, 30 seconds]
     A <--> M[Claude]
-    A -->|answer| P[Masks private details<br/>in the answer]
+    A -->|answer| P[Masks private details<br/>in answer and sources]
     P --> O([Answer with sources])
     A -->|send email<br/>or file ticket| C{User confirms?}
     C -->|yes| T[Action runs<br/>simulated in this demo]
@@ -57,7 +57,7 @@ Pink boxes are the security controls, blue is stored data, and green is what the
 | Qdrant by default, pgvector as a setting | Qdrant is built for filtered search. pgvector suits a team already on Postgres | One more service to run. [Measured comparison](docs/benchmarks/vector-backends.md), on 63 chunks only |
 | A hand-written agent loop, with LangGraph as a second option | In a [pinned test](tests/test_langgraph_prebuilt_defeats_gate.py), LangGraph's ready-made tool node sent the email with no confirmation | More code to maintain. [Full decision](docs/decisions/006-agent-runtime.md) |
 
-**Known limits.** There is no login yet: the demo takes the user's access level from the request, so a real install needs an identity provider first. The answer is masked, but the source excerpt you can open under it is not masked yet. Email and ticket actions are always simulated and labeled that way. All company data in the demo is made up.
+**Known limits.** There is no login yet: the demo takes the user's access level from the request, so a real install needs an identity provider first. Email and ticket actions are always simulated and labeled that way. All company data in the demo is made up.
 
 ## Verified test command
 
@@ -72,7 +72,7 @@ make check
 | Check | Last result, 30 December 2026 |
 |---|---|
 | Lint and strict types | Clean, 39 source files |
-| Backend tests | 244 passed, 13 skipped because they need a running database |
+| Backend tests | 245 passed, 13 skipped because they need a running database |
 | Frontend tests | 40 passed |
 
 CI runs the skipped tests too, against Qdrant, pgvector and LangGraph, plus 61 security and retrieval evals. Twelve more evals need a paid model call, so they are run by hand with `make evals-full`.
