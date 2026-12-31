@@ -31,7 +31,7 @@ const INITIAL_STATE: ChatState = {
 };
 
 function makeId(): string {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  return crypto.randomUUID();
 }
 
 export type AccessGroup = "general" | "hr" | "finance";
@@ -62,6 +62,7 @@ export function useChat(): UseChatReturn {
   const accessGroupRef = useRef<AccessGroup>(accessGroup);
   accessGroupRef.current = accessGroup;
   // Stable session ID: generated once per hook mount (per browser session)
+  // The server ties pending confirmations to it, so it must not be guessable.
   const sessionId = useMemo(() => makeId(), []);
 
   // Streaming buffer: tokens accumulate in pendingRef at SSE speed.
